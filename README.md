@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ContentForge – Smart Content & SEO SaaS Platform
 
-## Getting Started
+ContentForge is a production-ready Full-Stack SaaS application designed to automate high-quality content creation. It integrates advanced AI models to generate SEO-optimized articles, provide real-time SEO scoring, and create visual assets, all managed through a credit-based subscription system.
 
-First, run the development server:
+### 1. AI ContentForge
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Smart Generator:** Leverages Google Gemini Pro / OpenAI GPT-4 to create long-form blogs, emails, and social media posts.
+- **Streaming UI:** Real-time text generation (word-by-word) for a seamless user experience.
+- **Modular Prompts:** Context-aware prompting for different content tones and industries.
+
+### 2. SEO & Editor Suite
+
+- **Interactive Editor:** A custom-built rich text editor (TipTap/Quill) for post-generation fine-tuning.
+- **SEO Analysis:** A proprietary logic engine that calculates keyword density, readability, and structural health (H1-H3 tags).
+- **Live Score Gauge:** Dynamic visual feedback on content quality.
+
+### 3. AI Image Studio
+
+- **Visual Assets:** Integrated DALL-E 3 / Stable Diffusion for generating featured images based on article topics.
+- **Cloud Storage:** Automated image optimization and hosting via Cloudinary.
+
+### 4. SaaS Infrastructure
+
+- **Secure Auth:** Multi-factor authentication via NextAuth (Google, GitHub, and Credentials).
+- **Credit System:** A robust backend logic that manages user balances and restricts access based on usage.
+- **Payment Gateway:** Secure checkout flow with Stripe/SSLCommerz, featuring automated Webhooks for instant credit top-ups.
+
+## 🛠️ Technical Stack
+
+- **Frontend:** Next.js 14 (App Router), TypeScript, Tailwind CSS, Shadcn UI.
+- **Backend:** Next.js Serverless Functions, Node.js.
+- **Database:** MongoDB (Mongoose ODM).
+- **State Management:** TanStack Query (React Query).
+- **Animations:** Framer Motion.
+- **Payments:** Stripe / SSLCommerz API.
+- **AI Integration:** Google Generative AI SDK, OpenAI API, Vercel AI SDK.
+
+## 📂 Project Structure
+
+```text
+├── src/
+│   ├── app/              # Routes: Auth, Dashboard, Billing, Editor
+│   ├── components/       # Atomic UI, AI Forms, SEO Gauges, Sidebar
+│   ├── lib/              # DB Config, AI Clients, Shared Utilities
+│   ├── models/           # Mongoose Schemas (User, Content, Payment)
+│   ├── services/         # Business Logic: SEO Scoring, Prompt Engineering
+│   ├── hooks/            # Custom React hooks for AI streaming
+│   └── middleware.ts     # Route protection & Auth guards
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ⚙️ Installation & Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. **Install dependencies:**
+   npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Environment Variables:**
+   Create a `.env.local` file and add the following:
 
-## Learn More
+   ```env
+   DATABASE_URL=
+   NEXTAUTH_SECRET=
+   GOOGLE_CLIENT_ID=
+   GOOGLE_CLIENT_SECRET=
+   GEMINI_API_KEY=
+   STRIPE_SECRET_KEY=
+   STRIPE_WEBHOOK_SECRET=
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Run the development server:**
+   npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛡️ Security Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Webhook Validation:** Ensures payment data cannot be spoofed.
+- **Rate Limiting:** Prevents API abuse.
+- **Input Sanitization:** Protects against XSS in the rich text editor.
