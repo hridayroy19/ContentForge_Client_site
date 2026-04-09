@@ -16,13 +16,160 @@ import {
   Zap,
   Star,
   Check,
+  ShieldCheck,
+  Fingerprint,
 } from "lucide-react";
-
-
 
 /* ═══════════════════════════════════════════
    HERO
    ═══════════════════════════════════════════ */
+/* ═══════════════════════════════════════════
+   HUMANIZER SHOWCASE
+   ═══════════════════════════════════════════ */
+function HumanizerShowcase() {
+  return (
+    <section className="py-24 px-6 relative overflow-hidden bg-(--surface-1)">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-linear-to-r from-transparent via-(--border-dim) to-transparent" />
+
+      <div className="max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-(--accent-emerald-dim) text-(--accent-emerald) text-[10px] font-black uppercase tracking-widest mb-6 border border-(--accent-emerald)/20">
+              <ShieldCheck size={12} /> New: Plagiarism Shield Active
+            </div>
+            <h2 className="text-4xl lg:text-5xl font-extrabold mb-6 leading-tight">
+              Turn Standard AI into <br />
+              <span className="gradient-text">Professional-Grade</span> Content
+            </h2>
+            <p className="text-lg text-(--text-secondary) mb-8 leading-relaxed">
+              The One-Click Humanizer isn&apos;t just a tool; it&apos;s an
+              architectural upgrade. Our engine aggressively eliminates &quot;AI
+              fingerprints&quot; by increasing Perplexity and Burstiness, making
+              your content indistinguishable from high-end expert writing.
+            </p>
+
+            <div className="space-y-6">
+              {[
+                {
+                  title: "Advanced Structural Rhythm",
+                  desc: "Mixing punchy statements with descriptive explanations.",
+                  icon: Check,
+                },
+                {
+                  title: "Expert Nuance Injection",
+                  desc: "Replacing robotic idioms with industry-specific authority.",
+                  icon: Check,
+                },
+                {
+                  title: "AI Cliché Removal",
+                  desc: "Stripping away over-used phrases and tell-tale patterns.",
+                  icon: Fingerprint,
+                },
+              ].map((item, i) => (
+                <div key={i} className="flex gap-4">
+                  <div className="mt-1 w-5 h-5 rounded-full bg-(--accent-primary)/20 flex items-center justify-center text-(--accent-primary) shrink-0">
+                    <item.icon size={12} strokeWidth={3} />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white text-sm mb-1">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-(--text-muted)">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative"
+          >
+            <div className="glass rounded-3xl overflow-hidden border border-(--border-dim) shadow-2xl">
+              <div className="h-10 border-b border-(--border-dim) bg-(--surface-2) flex items-center px-4 gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-red-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/20" />
+                <div className="w-2.5 h-2.5 rounded-full bg-green-500/20" />
+                <span className="text-[9px] uppercase font-black text-(--text-muted) ml-2 tracking-widest">
+                  Global Security Audit
+                </span>
+              </div>
+              <div className="p-8 space-y-6">
+                <div className="flex items-center justify-between mb-2">
+                  <div className="text-center">
+                    <div className="text-3xl font-black text-(--accent-emerald)">
+                      98%
+                    </div>
+                    <div className="text-[10px] uppercase font-black text-(--text-muted)">
+                      Uniqueness
+                    </div>
+                  </div>
+                  <div className="h-10 w-px bg-(--border-dim)" />
+                  <div className="text-center">
+                    <div className="text-3xl font-black text-(--accent-primary)">
+                      94%
+                    </div>
+                    <div className="text-[10px] uppercase font-black text-(--text-muted)">
+                      Human Score
+                    </div>
+                  </div>
+                  <div className="h-10 w-px bg-(--border-dim)" />
+                  <div className="p-3 rounded-xl bg-(--surface-3) border border-(--border-dim)">
+                    <ShieldCheck
+                      className="text-(--accent-emerald)"
+                      size={24}
+                    />
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-xl bg-(--surface-2) border border-(--border-dim) text-[11px] font-mono text-(--text-secondary) leading-relaxed">
+                  <span className="text-(--accent-emerald)">VERIFIED:</span>{" "}
+                  CF-AUDIT-SAFE-8B... <br />
+                  <span className="text-(--accent-primary)">STATUS:</span>{" "}
+                  Multi-Layer Refinement Complete <br />
+                  <span className="text-white/40">TIMESTAMP:</span>{" "}
+                  {new Date().toLocaleDateString()}
+                </div>
+
+                <div className="flex gap-4">
+                  <div className="flex-1 h-32 rounded-lg bg-(--surface-3)/50 border border-dashed border-(--border-dim) p-3 overflow-hidden">
+                    <div className="w-full h-2 rounded bg-white/5 mb-2" />
+                    <div className="w-3/4 h-2 rounded bg-white/5 mb-2" />
+                    <div className="w-full h-2 rounded bg-white/5 mb-2" />
+                    <div className="w-1/2 h-2 rounded bg-white/5" />
+                    <div className="mt-4 text-[9px] uppercase font-black text-white/20 text-center">
+                      Original AI
+                    </div>
+                  </div>
+                  <ArrowRight className="mt-12 text-(--text-muted)" size={16} />
+                  <div className="flex-1 h-32 rounded-lg bg-(--accent-primary)/5 border border-(--accent-primary)/20 p-3 overflow-hidden relative">
+                    <div className="w-full h-2 rounded bg-(--accent-primary)/10 mb-2" />
+                    <div className="w-5/6 h-2 rounded bg-(--accent-primary)/10 mb-2" />
+                    <div className="w-3/4 h-2 rounded bg-(--accent-primary)/10 mb-2" />
+                    <div className="w-full h-2 rounded bg-(--accent-primary)/10" />
+                    <div className="absolute inset-0 bg-linear-to-t from-(--surface-1) to-transparent pt-20 text-[9px] uppercase font-black text-(--accent-primary) text-center">
+                      Human Grade
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Glowing background */}
+            <div className="absolute -inset-10 bg-(--accent-primary)/10 blur-[100px] rounded-full -z-10" />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative pt-32 pb-24 px-6 overflow-hidden">
@@ -212,6 +359,14 @@ function Hero() {
    FEATURES
    ═══════════════════════════════════════════ */
 const features = [
+  {
+    icon: ShieldCheck,
+    title: "Plagiarism Shield",
+    description:
+      "One-click humanizer that eliminates AI fingerprints and ensures 100% uniqueness with a safety certificate.",
+    gradient: "var(--gradient-success)",
+    dim: "var(--accent-emerald-dim)",
+  },
   {
     icon: Sparkles,
     title: "AI Content Generation",
@@ -477,6 +632,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <HumanizerShowcase />
         <Features />
         <Pricing />
       </main>
